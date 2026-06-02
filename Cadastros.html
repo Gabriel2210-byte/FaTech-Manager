@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <!-- Meta Informaçoes para o navegador compreender exatamente oque fazer, como a linguagem e caso seja mobile-->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FaTech Manager - Cadastros</title> <!--Nome que aparece no navegador, caso voce mude para Torata de maça, no navegador vai ficar torta de maça-->
+
+  
+  <!-- Bootstrap CSS 
+  Aqui fica uma referencia para o css do bootstrap, apontando para um servidor do proprio bootStrap-->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Ícones Bootstrap 
+    Aqui é igual a anteriror, so que aqui tras os icones do bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+   <!--Dentro do style fica um codigo css, que esta definindo a fonte do corpo todo da pagina -->
+  <style>
+   
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+  <!--
+    Aqui ja fica os itens da barra de navegação, como  icones e os links para as outras paginas, como inicio, cadastros e listagem.
+    ================= NAVBAR =================
+    
+  -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <!--Aqui é feito aquele logo da pagina com o nome no canto, o mias interessante é que se apertar na imagem ela te leva para o index-->
+      <a class="navbar-brand fw-bold" href="index.html">
+        <i class="bi bi-cpu"></i> FaTech Manager
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!--Aqui fica os botoes que levam para as outras pagina, detalhe legal é que no index mostra 4 opçoes, mas aqui so mostra 3-->
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+          <li class="nav-item"><a class="nav-link active" href="cadastros.html">Cadastros</a></li>
+          <li class="nav-item"><a class="nav-link" href="listagem.html">Listagem</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= CONTEÚDO PRINCIPAL ================= 
+  Nessa parte fica o conteudo principal da pagina, que nesse caso é o formulario de cadastro, com os campos nome, email, telefone, setor e observações, 
+  alem de um botao para salvar o cadastro. O formulario tem validação do bootstrap, ou seja, se o usuario tentar enviar sem preencher os campos obrigatorios, 
+  ele vai mostrar uma mensagem de erro. Alem disso, quando o cadastro for salvo com sucesso, vai aparecer um modal de confirmação. 
+  -->
+  <section class="container my-5">
+    <h2 class="text-center mb-4 fw-bold">Cadastro de Clientes</h2>
+    <p class="text-muted text-center mb-5">Preencha as informações abaixo para cadastrar um novo cliente.</p>
+
+    <!-- Formulário com validação Bootstrap -->
+    <form class="needs-validation" novalidate id="formCadastro">
+      <div class="row g-3">
+        <!-- Nome -->
+        <div class="col-md-6">
+          <label for="nome" class="form-label fw-semibold">Nome completo</label>
+          <input type="text" class="form-control" id="nome" placeholder="Digite o nome" required>
+          <div class="invalid-feedback">Informe o nome completo.</div>
+        </div>
+
+        <!-- E-mail -->
+        <div class="col-md-6">
+          <label for="email" class="form-label fw-semibold">E-mail</label>
+          <input type="email" class="form-control" id="email" placeholder="email@exemplo.com" required>
+          <div class="invalid-feedback">Informe um e-mail válido.</div>
+        </div>
+
+        <!-- Telefone -->
+        <div class="col-md-6">
+          <label for="telefone" class="form-label fw-semibold">Telefone</label>
+          <input type="tel" class="form-control" id="telefone" placeholder="(11) 99999-9999" required>
+          <div class="invalid-feedback">Informe o telefone.</div>
+        </div>
+
+        <!-- Setor -->
+        <div class="col-md-6">
+          <label for="setor" class="form-label fw-semibold">Setor</label>
+          <select class="form-select" id="setor" required>
+            <option value="">Selecione...</option>
+            <option>Comercial</option>
+            <option>Financeiro</option>
+            <option value="TI">TI</option>
+            <option value="Financeiro">Financeiro</option>
+            <option value="RH">RH</option>
+            <option>Técnico</option>
+            <option>Suporte</option>
+          </select>
+          <div class="invalid-feedback">Selecione um setor.</div>
+        </div>
+
+        <!-- Observações -->
+        <div class="col-12">
+          <label for="observacoes" class="form-label fw-semibold">Observações</label>
+          <textarea class="form-control" id="observacoes" rows="3" placeholder="Informações adicionais..."></textarea>
+        </div>
+      </div>
+
+      <!-- Botão de envio -->
+      <div class="text-center mt-4">
+        <button class="btn btn-primary btn-lg" type="submit">
+          <i class="bi bi-check-circle"></i> Salvar Cadastro
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ================= MODAL DE CONFIRMAÇÃO ================= -->
+   <!-- Modal é tipo um pop Up, é uma caixa com uma mensagem, basicamente -->
+  <div class="modal fade" id="modalSucesso" tabindex="-1" aria-labelledby="modalSucessoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title" id="modalSucessoLabel"><i class="bi bi-check-circle"></i> Cadastro realizado!</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          O cliente foi cadastrado com sucesso.
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-success" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= RODAPÉ ================= 
+  Aqui fica o rodapé da pagina, com uma mensagem de direitos autorais e uma nota de que o sistema foi desenvolvido para fins acadêmicos.
+   O rodapé tem um fundo escuro e texto claro, centralizado. 
+  -->
+  <footer class="bg-dark text-light text-center py-3">
+    <p class="mb-0">&copy; 2025 FaTech Manager | Desenvolvido para fins acadêmicos.</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Script de Validação e LocalStorage -->
+  <script>
+    // === Validação Bootstrap + LocalStorage ===
+    (() => {
+      'use strict';
+
+      // Seleciona todos os formulários com classe "needs-validation"
+      const forms = document.querySelectorAll('.needs-validation');
+      // Para cada formulário, adiciona um ouvinte de evento para o envio
+      Array.from(forms).forEach(form => {
+        form.addEventListener('submit', event => {
+          if (!form.checkValidity()) {
+            // Se houver campo inválido, impede o envio
+            event.preventDefault();
+            event.stopPropagation();
+          } else {
+            // Se o formulário for válido
+            event.preventDefault();
+
+            // ==== SALVAR CLIENTE NO LOCALSTORAGE ====
+            // Cria um objeto cliente com os valores dos campos do formulário
+            //Local storage é o cache do navegador, ou seja, é um lugar onde o navegador pode guardar informações mesmo depois de fechar a pagina, entao quando 
+            // voce salva um cliente, ele fica guardado no local storage, e quando voce vai na pagina de listagem, ele pega os clientes do local storage e mostra para voce.
+            //E caos voce limpe o local o cashe local, os dados vão ser apagador tambem, entao cuidado com isso.
+            const cliente = {
+              nome: document.getElementById('nome').value,
+              email: document.getElementById('email').value,
+              telefone: document.getElementById('telefone').value,
+              setor: document.getElementById('setor').value,
+              observacoes: document.getElementById('observacoes').value
+            };
+
+            // Lê a lista existente (ou cria uma nova)
+            //JSON.parse é usado para transformar a string do local storage em um objeto JavaScript, e o || [] é para garantir que se não houver nada no local storage, ele crie um array vazio.
+            const clientes = JSON.parse(localStorage.getItem('clientes')) || [];
+
+            // Adiciona o novo cliente e salva novamente
+            clientes.push(cliente);
+            localStorage.setItem('clientes', JSON.stringify(clientes));
+
+            // ==== MOSTRAR MODAL DE SUCESSO ====
+            const modal = new bootstrap.Modal(document.getElementById('modalSucesso'));
+            modal.show();
+
+            // Limpar formulário e classes de validação
+            form.reset();
+            form.classList.remove('was-validated');
+          }
+
+          // Adiciona classe de validação visual do Bootstrap
+          form.classList.add('was-validated');
+        }, false);
+      });
+    })();
+  // === MÁSCARA DE TELEFONE ===
+  // Aqui tem um script para formatar o campo de telefone enquanto o usuário digita, colocando os parênteses e o traço no lugar certo.
+  //Todas essas letras e simbolos estranhos são expressões regulares, que são usadas para manipular strings, nesse caso para formatar o número de telefone.
+  // Vulgo, deixar bonito
+  const campoTelefone = document.getElementById('telefone');
+  campoTelefone.addEventListener('input', (e) => {
+    let valor = e.target.value.replace(/\D/g, ''); // remove tudo que não for número
+    if (valor.length > 10) {
+      valor = valor.replace(/^(\d{2})(\d{5})(\d{4}).*/, '($1) $2-$3');
+    } else {
+      valor = valor.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
+    }
+    e.target.value = valor;
+  });
+  </script>
+</body>
+</html>
